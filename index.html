@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a33">
+<meta name="description" content="Монгол хөзөр тоглоомууд — Хөзөр, Муушиг, 108, 13. Найзуудтайгаа онлайнаар, үнэгүй.">
+<title>Монгол хөзөр тоглоомууд</title>
+<script>
+/*
+ * Тоглоомуудын жагсаалт. Шинэ тоглоом нэмэхдээ доор нэг мөр нэмнэ.
+ *   name — нэр, sub — дэд нэр (байхгүй бол ''), desc — товч тайлбар, players — хэдэн хүн,
+ *   url — тоглоомын линк (Pages ажиллахгүй бол null → «Удахгүй»), color — картын өнгө, cards — зурган дээрх 3 мод.
+ */
+const GAMES = [
+  { name: 'Хөзөр', sub: '', desc: 'Өмнөх модыг дарж, гараа түрүүлж дуусга', players: '2-5 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-huzur/', color: '#1f4fa8', cards: ['10♥', 'J♠', 'K♦'] },
+  { name: 'Муушиг', sub: '', desc: 'Гэр авч 15 оноогоо 0 болго', players: '2-5 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-muushig/', color: '#6a2f9a', cards: ['9♣', 'Q♥', 'A♠'] },
+  { name: '108', sub: 'Та битгий уурлаарай', desc: 'Модоо дуусга, 108-аас бүү хэтэр', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-108/', color: '#17794c', cards: ['7♦', '7♠', 'A♥'] },
+  { name: '13', sub: '', desc: '13 модоо хамгийн түрүүнд дуусга', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-13/', color: '#a3202f', cards: ['3♦', 'A♣', '2♠'] },
+];
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101a33'/%3E%3Crect x='14' y='10' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(-12 29 31)'/%3E%3Crect x='22' y='12' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(8 37 33)'/%3E%3Cpath d='M37 26c-3-5-10-2-7 4l7 8 7-8c3-6-4-9-7-4Z' fill='%23c8202a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #0b1226;
+    --navy: #101a33;
+    --navy2: #18264a;
+    --gold: #e3b341;
+    --gold-l: #f6d885;
+    --cream: #fbf3e0;
+    --muted: #b6c0dc;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --hee: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M0 14.8H16M13.2 14.8V2H2.8V11.2H9.2V6.4' fill='none' stroke='%23e3b341' stroke-width='1.6'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    color: var(--cream);
+    background:
+      radial-gradient(110% 60% at 50% 0%, #26386b 0%, transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--ink) 100%);
+    background-attachment: fixed;
+  }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .045; background-image: var(--hee); background-size: 22px 22px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 26px 16px calc(30px + var(--safe-b)); position: relative; }
+
+  /* Толгой */
+  header { text-align: center; margin-bottom: 22px; }
+  .knot { width: 84px; height: 84px; display: block; margin: 0 auto 6px; animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 900; font-size: clamp(28px, 7.5vw, 44px); line-height: 1.1; color: var(--gold-l); text-shadow: 0 3px 0 #5b3d08, 0 10px 28px rgba(0, 0, 0, .45); }
+  .lead { margin: 10px 0 14px; color: var(--muted); font-size: 16px; }
+  .band { height: 12px; width: min(70%, 420px); margin: 0 auto; background-image: var(--hee); background-size: 12px 12px; background-repeat: repeat-x; opacity: .85; }
+
+  /* Тоглоомын карт */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+  .game {
+    --c: #1f4fa8;
+    position: relative; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden;
+    color: inherit; text-decoration: none; isolation: isolate;
+    background: #0d1530;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 32%, #0d1530), #0d1530 78%);
+    border: 1.5px solid var(--gold);
+    border: 1.5px solid color-mix(in srgb, var(--c) 55%, var(--gold));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+    transition: transform .22s cubic-bezier(.2, .8, .3, 1), box-shadow .22s ease, border-color .22s ease;
+  }
+  a.game:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(0, 0, 0, .45), 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent); border-color: var(--gold); }
+  a.game:active { transform: translateY(-1px) scale(.985); transition-duration: .08s; }
+  a.game:focus-visible { outline: 3px solid var(--gold-l); outline-offset: 3px; }
+  .art { position: relative; height: 150px; overflow: hidden; background: var(--c); }
+  .art { background: radial-gradient(90% 120% at 50% 100%, color-mix(in srgb, var(--c) 85%, #fff 8%), var(--c) 45%, color-mix(in srgb, var(--c) 60%, #000) 100%); }
+  .art::before { content: ""; position: absolute; inset: 0; opacity: .16; background-image: var(--hee); background-size: 18px 18px; }
+  .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background-image: var(--hee); background-size: 10px 10px; background-repeat: repeat-x; opacity: .9; }
+  .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fan .card { transition: transform .3s cubic-bezier(.2, .8, .3, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+  a.game:hover .fan .c0 { transform: rotate(-6deg) translateX(-6px); }
+  a.game:hover .fan .c2 { transform: rotate(6deg) translateX(6px); }
+  .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .title h2 { margin: 0; font-size: 26px; font-weight: 900; color: #fff; letter-spacing: .2px; }
+  .title .sub { color: var(--gold-l); font-weight: 700; font-size: 15px; }
+  .desc { margin: 0; color: #dfe5f5; font-size: 16px; line-height: 1.4; }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+  .pl { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; padding: 5px 11px; border-radius: 99px; background: rgba(255, 255, 255, .09); border: 1px solid rgba(227, 179, 65, .4); }
+  .pl svg { width: 16px; height: 16px; }
+  .go { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15.5px; padding: 8px 16px; border-radius: 12px; color: #1d1405; background: linear-gradient(180deg, var(--gold-l), #c8952a); box-shadow: 0 3px 0 #7a5410; transition: transform .2s ease; }
+  a.game:hover .go { transform: translateX(3px); }
+  .game.soon { filter: grayscale(.55); opacity: .8; cursor: default; }
+  .game.soon .go { background: rgba(255, 255, 255, .14); color: #e6e9f3; box-shadow: none; }
+  .soon-badge { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--cream); color: var(--ink); font-weight: 900; font-size: 13px; padding: 4px 12px; border-radius: 99px; box-shadow: 0 0 0 2px var(--gold); }
+
+  /* Доод хэсэг */
+  .share { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 26px 0 6px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 26px; border-radius: 14px; border: 1px solid #ffe3a0; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; color: #2b1d05; background: linear-gradient(180deg, var(--gold-l), #c8952a); box-shadow: 0 3px 0 #7a5410, 0 8px 20px rgba(227, 179, 65, .25); transition: transform .1s ease; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #7a5410; }
+  .btn svg { width: 20px; height: 20px; }
+  .note { color: var(--muted); font-size: 13.5px; text-align: center; margin: 4px 0 0; }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translate(-50%, 16px); background: #172446; color: #fff; border: 1px solid var(--gold); padding: 10px 18px; border-radius: 12px; font-weight: 700; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; max-width: 92vw; text-align: center; z-index: 9; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="knot" viewBox="-42 -42 84 84" aria-hidden="true">
+      <defs><path id="ul" d="M-15 -15H15V15H-15Z M-15 -5H15 M-15 5H15 M-5 -15V15 M5 -15V15 M-15 -5C-31 -5 -5 -31 -5 -15 M5 -15C5 -31 31 -5 15 -5 M15 5C31 5 5 31 5 15 M-5 15C-5 31 -31 5 -15 5"/></defs>
+      <g transform="rotate(45)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#ul" stroke="#5b3d08" stroke-width="7.5"/>
+        <use href="#ul" stroke="#e3b341" stroke-width="3.8"/>
+      </g>
+    </svg>
+    <h1>Монгол хөзөр тоглоомууд</h1>
+    <p class="lead">Найзуудтайгаа онлайнаар, утсан дээрээ тогло</p>
+    <div class="band"></div>
+  </header>
+
+  <main class="grid" id="games"></main>
+
+  <section class="share">
+    <button class="btn" id="btnShare" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></g></svg>
+      Найздаа илгээх
+    </button>
+    <p class="note">Мөнгө, бооцоогүй — зөвхөн зугаа цэнгэл.</p>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  const SUIT = { '♥': 'H', '♦': 'D', '♠': 'S', '♣': 'C' };
+  const PIP = {
+    H: 'M50 91C46 86 7 60 7 33C7 18 18 8 32 8C41 8 47 13 50 20C53 13 59 8 68 8C82 8 93 18 93 33C93 60 54 86 50 91Z',
+    D: 'M50 4C60 22 74 38 89 50C74 62 60 78 50 96C40 78 26 62 11 50C26 38 40 22 50 4Z',
+    S: 'M50 5C58 22 93 40 93 62C93 76 82 84 70 84C62 84 56 80 53 74C54 84 58 90 67 95H33C42 90 46 84 47 74C44 80 38 84 30 84C18 84 7 76 7 62C7 40 42 22 50 5Z',
+    C: 'M50 10a19 19 0 1 1 0 38a19 19 0 1 1 0-38Z M27 40a19 19 0 1 1 0 38a19 19 0 1 1 0-38Z M73 40a19 19 0 1 1 0 38a19 19 0 1 1 0-38Z M46 56C46 77 42 88 32 95H68C58 88 54 77 54 56Z',
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /** Нэг мод (SVG): тоо, өнгө, буланд алхан хээ. */
+  function cardSvg(label, i) {
+    const sym = label.slice(-1);
+    const rank = label.slice(0, -1);
+    const s = SUIT[sym] || 'S';
+    const red = s === 'H' || s === 'D';
+    const col = red ? '#c8202a' : '#1d1d2b';
+    const rot = [-12, 0, 12][i];
+    const x = [116, 160, 204][i];
+    const y = [48, 34, 48][i];
+    return '<g class="card c' + i + '" transform="rotate(' + rot + ' ' + (x + 30) + ' ' + (y + 84) + ')">' +
+      '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<rect width="60" height="84" rx="6" fill="#fffaf0" stroke="#c9b48a" stroke-width="1.2"/>' +
+      '<rect x="3.5" y="3.5" width="53" height="77" rx="4" fill="none" stroke="#c9a04a" stroke-opacity=".6"/>' +
+      '<path d="M57 3H38V8H52V22H57" fill="none" stroke="#c9a04a" stroke-width="1.4" opacity=".8"/>' +
+      '<text x="7" y="22" font-family="Georgia,serif" font-weight="900" font-size="' + (rank.length > 1 ? 16 : 19) + '" fill="' + col + '">' + esc(rank) + '</text>' +
+      '<path transform="translate(8 26) scale(.12)" d="' + PIP[s] + '" fill="' + col + '"/>' +
+      '<path transform="translate(24 40) scale(.3)" d="' + PIP[s] + '" fill="' + col + '" opacity=".92"/>' +
+      '</g></g>';
+  }
+
+  function artSvg(g) {
+    return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
+      '<circle cx="190" cy="150" r="92" fill="none" stroke="rgba(246,216,133,.18)" stroke-width="1"/>' +
+      '<g class="fan" filter="drop-shadow(0 6px 8px rgba(0,0,0,.35))">' + g.cards.map(cardSvg).join('') + '</g>' +
+      '</svg>';
+  }
+
+  const PEOPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 5.2a3 3 0 0 1 0 5.8M18 13.9c1.6.6 2.7 2.2 3 4.6"/></g></svg>';
+
+  function cardHtml(g) {
+    const ok = !!g.url;
+    const inner =
+      '<div class="art">' + artSvg(g) + '</div>' +
+      '<div class="body">' +
+        '<div class="title"><h2>' + esc(g.name) + '</h2>' + (g.sub ? '<span class="sub">' + esc(g.sub) + '</span>' : '') + '</div>' +
+        '<p class="desc">' + esc(g.desc) + '</p>' +
+        '<div class="meta"><span class="pl">' + PEOPLE + esc(g.players) + '</span><span class="go">' + (ok ? 'Тоглох →' : 'Удахгүй') + '</span></div>' +
+      '</div>';
+    const style = ' style="--c:' + esc(g.color) + '"';
+    const label = esc(g.name + (g.sub ? ' (' + g.sub + ')' : ''));
+    if (ok) return '<a class="game" href="' + esc(g.url) + '"' + style + ' aria-label="' + label + ' — ' + esc(g.desc) + '">' + inner + '</a>';
+    return '<div class="game soon"' + style + ' aria-disabled="true" aria-label="' + label + ' — удахгүй"><span class="soon-badge">Удахгүй</span>' + inner + '</div>';
+  }
+
+  document.getElementById('games').innerHTML = GAMES.map(cardHtml).join('');
+
+  // Найздаа илгээх: нүүр хуудасны линкийг хуулна
+  let timer = null;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  document.getElementById('btnShare').addEventListener('click', async () => {
+    const link = location.origin + location.pathname;
+    toast((await copy(link)) ? 'Линк хуулагдлаа — найздаа илгээгээрэй!' : link);
+  });
+})();
+</script>
+</body>
+</html>
