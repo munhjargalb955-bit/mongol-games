@@ -164,7 +164,7 @@ const GAMES = [
   }
 
   function artSvg(g) {
-    return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
       '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
       '<circle cx="190" cy="150" r="92" fill="none" stroke="rgba(246,216,133,.18)" stroke-width="1"/>' +
       '<g class="fan" filter="drop-shadow(0 6px 8px rgba(0,0,0,.35))">' + g.cards.map(cardSvg).join('') + '</g>' +
