@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101a33">
+<meta name="theme-color" content="#0b1838">
 <meta name="description" content="Монгол хөзөр тоглоомууд — Хөзөр, Муушиг, 108, 13. Найзуудтайгаа онлайнаар, үнэгүй.">
 <title>Монгол хөзөр тоглоомууд</title>
 <script>
@@ -13,20 +13,22 @@
  *   url — тоглоомын линк (Pages ажиллахгүй бол null → «Удахгүй»), color — картын өнгө, cards — зурган дээрх 3 мод.
  */
 const GAMES = [
-  { name: 'Хөзөр', sub: '', desc: 'Өмнөх модыг дарж, гараа түрүүлж дуусга', players: '2-5 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-huzur/', color: '#1f4fa8', cards: ['10♥', 'J♠', 'K♦'] },
-  { name: 'Муушиг', sub: '', desc: 'Гэр авч 15 оноогоо 0 болго', players: '2-5 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-muushig/', color: '#6a2f9a', cards: ['9♣', 'Q♥', 'A♠'] },
-  { name: '108', sub: 'Та битгий уурлаарай', desc: 'Модоо дуусга, 108-аас бүү хэтэр', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-108/', color: '#17794c', cards: ['7♦', '7♠', 'A♥'] },
-  { name: '13', sub: '', desc: '13 модоо хамгийн түрүүнд дуусга', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-13/', color: '#a3202f', cards: ['3♦', 'A♣', '2♠'] },
+  { name: 'Хөзөр', sub: '', desc: 'Өмнөх модыг дарж, гараа түрүүлж дуусга', players: '2-5 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-huzur/', color: '#1d56a8', cards: ['10♥', 'J♠', 'K♦'] },
+  { name: 'Муушиг', sub: '', desc: 'Гэр авч 15 оноогоо 0 болго', players: '2-5 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-muushig/', color: '#922637', cards: ['9♣', 'Q♥', 'A♠'] },
+  { name: '108', sub: 'Та битгий уурлаарай', desc: 'Модоо дуусга, 108-аас бүү хэтэр', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-108/', color: '#187a50', cards: ['7♦', '7♠', 'A♥'] },
+  { name: '13', sub: '', desc: '13 модоо хамгийн түрүүнд дуусга', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-13/', color: '#5d35a0', cards: ['3♦', 'A♣', '2♠'] },
 ];
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101a33'/%3E%3Crect x='14' y='10' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(-12 29 31)'/%3E%3Crect x='22' y='12' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(8 37 33)'/%3E%3Cpath d='M37 26c-3-5-10-2-7 4l7 8 7-8c3-6-4-9-7-4Z' fill='%23c8202a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-cyrillic-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/theme.css?v=1">
 <style>
   :root {
-    --ink: #0b1226;
-    --navy: #101a33;
-    --navy2: #18264a;
-    --gold: #e3b341;
-    --gold-l: #f6d885;
+    --ink: var(--navy-950);
+    --navy: var(--navy-900);
+    --navy2: var(--navy-800);
     --cream: #fbf3e0;
     --muted: #b6c0dc;
     --safe-b: env(safe-area-inset-bottom, 0px);
@@ -35,10 +37,10 @@ const GAMES = [
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; min-height: 100%; }
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    font-family: var(--font-ui);
     color: var(--cream);
     background:
-      radial-gradient(110% 60% at 50% 0%, #26386b 0%, transparent 60%),
+      radial-gradient(110% 60% at 50% 0%, #22397a 0%, transparent 60%),
       linear-gradient(180deg, var(--navy) 0%, var(--ink) 100%);
     background-attachment: fixed;
   }
@@ -47,9 +49,8 @@ const GAMES = [
 
   /* Толгой */
   header { text-align: center; margin-bottom: 22px; }
-  .knot { width: 84px; height: 84px; display: block; margin: 0 auto 6px; animation: spin 60s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 900; font-size: clamp(28px, 7.5vw, 44px); line-height: 1.1; color: var(--gold-l); text-shadow: 0 3px 0 #5b3d08, 0 10px 28px rgba(0, 0, 0, .45); }
+  .knot { width: 84px; height: 84px; display: block; margin: 0 auto 6px; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .45)); }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(25px, 7vw, 42px); line-height: 1.1; letter-spacing: -.01em; color: var(--gold-l); text-shadow: 0 2px 0 var(--gold-d), 0 10px 28px rgba(0, 0, 0, .45); text-wrap: balance; }
   .lead { margin: 10px 0 14px; color: var(--muted); font-size: 16px; }
   .band { height: 12px; width: min(70%, 420px); margin: 0 auto; background-image: var(--hee); background-size: 12px 12px; background-repeat: repeat-x; opacity: .85; }
 
@@ -75,12 +76,12 @@ const GAMES = [
   .art::before { content: ""; position: absolute; inset: 0; opacity: .16; background-image: var(--hee); background-size: 18px 18px; }
   .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background-image: var(--hee); background-size: 10px 10px; background-repeat: repeat-x; opacity: .9; }
   .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .fan .card { transition: transform .3s cubic-bezier(.2, .8, .3, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+  .fan .mcard { transition: transform .3s cubic-bezier(.2, .8, .3, 1); transform-box: fill-box; transform-origin: 50% 100%; }
   a.game:hover .fan .c0 { transform: rotate(-6deg) translateX(-6px); }
   a.game:hover .fan .c2 { transform: rotate(6deg) translateX(6px); }
   .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .title h2 { margin: 0; font-size: 26px; font-weight: 900; color: #fff; letter-spacing: .2px; }
+  .title h2 { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
   .title .sub { color: var(--gold-l); font-weight: 700; font-size: 15px; }
   .desc { margin: 0; color: #dfe5f5; font-size: 16px; line-height: 1.4; }
   .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
@@ -152,15 +153,15 @@ const GAMES = [
     const rot = [-12, 0, 12][i];
     const x = [116, 160, 204][i];
     const y = [48, 34, 48][i];
-    return '<g class="card c' + i + '" transform="rotate(' + rot + ' ' + (x + 30) + ' ' + (y + 84) + ')">' +
+    return '<g transform="rotate(' + rot + ' ' + (x + 30) + ' ' + (y + 84) + ')"><g class="mcard c' + i + '">' +
       '<g transform="translate(' + x + ' ' + y + ')">' +
       '<rect width="60" height="84" rx="6" fill="#fffaf0" stroke="#c9b48a" stroke-width="1.2"/>' +
       '<rect x="3.5" y="3.5" width="53" height="77" rx="4" fill="none" stroke="#c9a04a" stroke-opacity=".6"/>' +
       '<path d="M57 3H38V8H52V22H57" fill="none" stroke="#c9a04a" stroke-width="1.4" opacity=".8"/>' +
-      '<text x="7" y="22" font-family="Georgia,serif" font-weight="900" font-size="' + (rank.length > 1 ? 16 : 19) + '" fill="' + col + '">' + esc(rank) + '</text>' +
-      '<path transform="translate(8 26) scale(.12)" d="' + PIP[s] + '" fill="' + col + '"/>' +
-      '<path transform="translate(24 40) scale(.3)" d="' + PIP[s] + '" fill="' + col + '" opacity=".92"/>' +
-      '</g></g>';
+      '<text x="' + (rank.length > 1 ? 4 : 6) + '" y="24" font-family="Rubik,system-ui,sans-serif" font-weight="700" letter-spacing="-1" font-size="' + (rank.length > 1 ? 19 : 23) + '" fill="' + col + '">' + esc(rank) + '</text>' +
+      '<path transform="translate(7 28) scale(.14)" d="' + PIP[s] + '" fill="' + col + '"/>' +
+      '<path transform="translate(25 46) scale(.31)" d="' + PIP[s] + '" fill="' + col + '"/>' +
+      '</g></g></g>';
   }
 
   function artSvg(g) {
