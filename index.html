@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1838">
-<meta name="description" content="Монгол хөзөр тоглоомууд — Хөзөр, Муушиг, 108, 13. Найзуудтайгаа онлайнаар, үнэгүй.">
-<title>Монгол хөзөр тоглоомууд</title>
+<meta name="description" content="Монгол тоглоомууд — Хөзөр, Муушиг, 108, 13, Морь уралдуулах. Найзуудтайгаа онлайнаар, үнэгүй.">
+<title>Монгол тоглоомууд</title>
 <script>
 /*
  * Тоглоомуудын жагсаалт. Шинэ тоглоом нэмэхдээ доор нэг мөр нэмнэ.
  *   name — нэр, sub — дэд нэр (байхгүй бол ''), desc — товч тайлбар, players — хэдэн хүн,
- *   url — тоглоомын линк (Pages ажиллахгүй бол null → «Удахгүй»), color — картын өнгө, cards — зурган дээрх 3 мод.
+ *   url — тоглоомын линк (Pages ажиллахгүй бол null → «Удахгүй»), color — картын өнгө, cards — зурган дээрх 3 мод,
+ *   art — хөзөр биш тоглоомын зураг ('shagai'), тэгвэл cards хэрэггүй.
  */
 const GAMES = [
   { name: 'Хөзөр', sub: '', desc: 'Өмнөх модыг дарж, гараа түрүүлж дуусга', players: '2-8 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-huzur/', color: '#1d56a8', cards: ['10♥', 'J♠', 'K♦'] },
   { name: 'Муушиг', sub: '', desc: 'Гэр авч 15 оноогоо 0 болго', players: '2-5 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-muushig/', color: '#922637', cards: ['9♣', 'Q♥', 'A♠'] },
   { name: '108', sub: 'Та битгий уурлаарай', desc: 'Модоо дуусга, 108-аас бүү хэтэр', players: '2-7 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-108/', color: '#187a50', cards: ['7♦', '7♠', 'A♥'] },
   { name: '13', sub: '', desc: '13 модоо хамгийн түрүүнд дуусга', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-13/', color: '#5d35a0', cards: ['3♦', 'A♣', '2♠'] },
+  { name: 'Морь уралдуулах', sub: '', desc: 'Шагай, шоо хаяж хүлгээ барианд түрүүлж хүргэ', players: '2-6 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-mori/', color: '#8a5a22', art: 'shagai' },
 ];
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101a33'/%3E%3Crect x='14' y='10' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(-12 29 31)'/%3E%3Crect x='22' y='12' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(8 37 33)'/%3E%3Cpath d='M37 26c-3-5-10-2-7 4l7 8 7-8c3-6-4-9-7-4Z' fill='%23c8202a'/%3E%3C/svg%3E">
@@ -114,7 +116,7 @@ const GAMES = [
         <use href="#ul" stroke="#e3b341" stroke-width="3.8"/>
       </g>
     </svg>
-    <h1>Монгол хөзөр тоглоомууд</h1>
+    <h1>Монгол тоглоомууд</h1>
     <p class="lead">Найзуудтайгаа онлайнаар, утсан дээрээ тогло</p>
     <div class="band"></div>
   </header>
@@ -164,7 +166,26 @@ const GAMES = [
       '</g></g></g>';
   }
 
+  // Шагай (морь тал): Морь уралдуулах тоглоомын зураг
+  const BONE = 'M8 21C8 12.5 16.5 10 23 13.5C27.5 16 32.5 16 37 13.5C43.5 10 52 12.5 52 21L52 39C52 47.5 43.5 50 37 46.5C32.5 44 27.5 44 23 46.5C16.5 50 8 47.5 8 39Z';
+  const HORSE = 'M14 28C20 26 30 27 36 27C38 22 40 18 43 15L44 10L46 14C49 16 52 19 54 22C54 24 53 25 51 25L47 24C45 27 43 30 43 34L45 48L42 48L40 39L38 39L38 48L35 48L35 39L24 39L24 48L21 48L20 39C19 39 18 38 17 37L16 48L13 48L13 35C11 37 10 40 8 42C8 37 10 32 14 28Z';
+  function shagaiSvg(fill, stroke, ink, x, y, rot, i) {
+    return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ' 45 45)"><g class="mcard c' + i + '"><g transform="scale(1.5)">' +
+      '<path d="' + BONE + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.4"/>' +
+      '<path d="' + HORSE + '" fill="' + ink + '" transform="translate(11.5 12) scale(.62)"/></g></g></g>';
+  }
+
   function artSvg(g) {
+    if (g.art === 'shagai') {
+      return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+        '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
+        '<circle cx="190" cy="150" r="92" fill="none" stroke="rgba(246,216,133,.18)" stroke-width="1"/>' +
+        '<g class="fan" filter="drop-shadow(0 6px 8px rgba(0,0,0,.35))">' +
+          shagaiSvg('#e04452', '#fff', '#fff', 88, 56, -16, 0) +
+          shagaiSvg('#3d7bf0', '#fff', '#fff', 145, 30, 4, 1) +
+          shagaiSvg('#f3c04a', '#7a4d08', '#4a2a04', 202, 54, 18, 2) +
+        '</g></svg>';
+    }
     return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
       '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
       '<circle cx="190" cy="150" r="92" fill="none" stroke="rgba(246,216,133,.18)" stroke-width="1"/>' +
