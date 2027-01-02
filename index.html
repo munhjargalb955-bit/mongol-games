@@ -21,6 +21,7 @@ const GAMES = [
   { name: 'Морь уралдуулах', sub: '', desc: 'Шагай, шоо хаяж хүлгээ барианд түрүүлж хүргэ', players: '2-6 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-mori/', color: '#8a5a22', art: 'shagai' },
   { name: 'Цагдаа хулгайч', sub: '', desc: 'Нууц дүрээ сугалж, Discord-оор ярилцан хулгайчийг ол', players: '5-16 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-tsagdaa/', color: '#17606b', art: 'roles' },
   { name: 'Үг таах', sub: '', desc: 'Үгээ хэлэлгүй тайлбарла, багийнхан чинь таана', players: '4-12 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-ug-taah/', color: '#5a2d86', art: 'words' },
+  { name: 'Зураад таах', sub: '', desc: 'Нэг нь зурна, бусад нь бичиж таана', players: '3-10 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-zuraad-taah/', color: '#1c305e', art: 'easel' },
 ];
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101a33'/%3E%3Crect x='14' y='10' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(-12 29 31)'/%3E%3Crect x='22' y='12' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(8 37 33)'/%3E%3Cpath d='M37 26c-3-5-10-2-7 4l7 8 7-8c3-6-4-9-7-4Z' fill='%23c8202a'/%3E%3C/svg%3E">
@@ -208,6 +209,18 @@ const GAMES = [
   }
 
   function artSvg(g) {
+    if (g.art === 'easel') {
+      return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+        '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
+        '<g filter="drop-shadow(0 6px 8px rgba(0,0,0,.35))">' +
+        '<path d="M160 146l12-26M220 146l-12-26" stroke="#c9a04a" stroke-width="5" stroke-linecap="round"/>' +
+        '<rect x="122" y="30" width="136" height="92" rx="7" fill="#fffaf0" stroke="#c9a04a" stroke-width="2.5"/>' +
+        '<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">' +
+        '<path d="M146 104h88" stroke="#7a5a2a"/><path d="M156 104V82l34-22 34 22v22M156 82h68" stroke="#2b1d05"/>' +
+        '<path d="M182 104V88h16v16" stroke="#ff9a3c"/><path d="M180 56l10-6 10 6" stroke="#ff9a3c"/></g>' +
+        '<g transform="rotate(34 272 92)"><rect x="265" y="50" width="14" height="60" rx="3" fill="#ff9a3c"/><path d="M265 110h14l-7 14Z" fill="#f6d885"/></g>' +
+        '</g></svg>';
+    }
     if (g.art === 'words') {
       return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
         '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
