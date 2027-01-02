@@ -20,6 +20,7 @@ const GAMES = [
   { name: '13', sub: '', desc: '13 модоо хамгийн түрүүнд дуусга', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-13/', color: '#5d35a0', cards: ['3♦', 'A♣', '2♠'] },
   { name: 'Морь уралдуулах', sub: '', desc: 'Шагай, шоо хаяж хүлгээ барианд түрүүлж хүргэ', players: '2-6 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-mori/', color: '#8a5a22', art: 'shagai' },
   { name: 'Цагдаа хулгайч', sub: '', desc: 'Нууц дүрээ сугалж, Discord-оор ярилцан хулгайчийг ол', players: '5-16 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-tsagdaa/', color: '#17606b', art: 'roles' },
+  { name: 'Үг таах', sub: '', desc: 'Үгээ хэлэлгүй тайлбарла, багийнхан чинь таана', players: '4-12 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-ug-taah/', color: '#5a2d86', art: 'words' },
 ];
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101a33'/%3E%3Crect x='14' y='10' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(-12 29 31)'/%3E%3Crect x='22' y='12' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(8 37 33)'/%3E%3Cpath d='M37 26c-3-5-10-2-7 4l7 8 7-8c3-6-4-9-7-4Z' fill='%23c8202a'/%3E%3C/svg%3E">
@@ -192,7 +193,28 @@ const GAMES = [
       '<g transform="translate(6 18) scale(.48)">' + ROLE_ART[role] + '</g></g></g></g>';
   }
 
+  // Үг таахын үгийн хөзөр
+  function wordCardSvg(card, i) {
+    const rot = [-12, 0, 12][i], x = [116, 160, 204][i], y = [48, 34, 48][i];
+    const dark = card.q;
+    return '<g transform="rotate(' + rot + ' ' + (x + 30) + ' ' + (y + 84) + ')"><g class="mcard c' + i + '">' +
+      '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<rect width="60" height="84" rx="6" fill="' + (dark ? '#4a2470' : '#fffaf0') + '" stroke="#c9a04a" stroke-width="1.4"/>' +
+      '<rect x="3.5" y="3.5" width="53" height="77" rx="4" fill="none" stroke="#c9a04a" stroke-opacity=".6"/>' +
+      (dark ? '<text x="30" y="56" text-anchor="middle" font-family="Unbounded,Rubik,system-ui,sans-serif" font-weight="800" font-size="38" fill="#f6d885">?</text>'
+        : '<text x="30" y="26" text-anchor="middle" font-family="Rubik,system-ui,sans-serif" font-weight="700" font-size="7.5" fill="#8a6a2a">' + card.c + '</text>' +
+          '<text x="30" y="50" text-anchor="middle" font-family="Rubik,system-ui,sans-serif" font-weight="800" font-size="' + card.s + '" fill="#2b1d05">' + card.w + '</text>') +
+      '</g></g></g>';
+  }
+
   function artSvg(g) {
+    if (g.art === 'words') {
+      return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+        '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
+        '<circle cx="190" cy="150" r="92" fill="none" stroke="rgba(246,216,133,.18)" stroke-width="1"/>' +
+        '<g class="fan" filter="drop-shadow(0 6px 8px rgba(0,0,0,.35))">' +
+        [{ c: 'Амьтан', w: 'Тэмээ', s: 12 }, { c: 'Монгол ахуй', w: 'Гэр', s: 15 }, { q: true }].map(wordCardSvg).join('') + '</g></svg>';
+    }
     if (g.art === 'roles') {
       return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
         '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
