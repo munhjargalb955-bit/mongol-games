@@ -19,6 +19,7 @@ const GAMES = [
   { name: '108', sub: 'Та битгий уурлаарай', desc: 'Модоо дуусга, 108-аас бүү хэтэр', players: '2-7 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-108/', color: '#187a50', cards: ['7♦', '7♠', 'A♥'] },
   { name: '13', sub: '', desc: '13 модоо хамгийн түрүүнд дуусга', players: '2-4 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-13/', color: '#5d35a0', cards: ['3♦', 'A♣', '2♠'] },
   { name: 'Морь уралдуулах', sub: '', desc: 'Шагай, шоо хаяж хүлгээ барианд түрүүлж хүргэ', players: '2-6 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-mori/', color: '#8a5a22', art: 'shagai' },
+  { name: 'Цагдаа хулгайч', sub: '', desc: 'Нууц дүрээ сугалж, Discord-оор ярилцан хулгайчийг ол', players: '5-16 хүн', url: 'https://munhjargalb955-bit.github.io/mongol-tsagdaa/', color: '#17606b', art: 'roles' },
 ];
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101a33'/%3E%3Crect x='14' y='10' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(-12 29 31)'/%3E%3Crect x='22' y='12' width='30' height='42' rx='4' fill='%23fbf3e0' stroke='%23e3b341' stroke-width='2' transform='rotate(8 37 33)'/%3E%3Cpath d='M37 26c-3-5-10-2-7 4l7 8 7-8c3-6-4-9-7-4Z' fill='%23c8202a'/%3E%3C/svg%3E">
@@ -175,7 +176,29 @@ const GAMES = [
       '<path d="' + HORSE + '" fill="' + ink + '" transform="translate(11.5 12) scale(.62)"/></g></g></g>';
   }
 
+  // Цагдаа хулгайчийн дүрийн хөзөр (тоглоомын index.html-ийн дүрстэй ижил, цусгүй)
+  const ROLE_ART = {
+    police: '<path d="M16 40C16 22 84 22 84 40L80 48L20 48Z" fill="#1d3a7a" stroke="#0b1838" stroke-width="3"/><path d="M14 48H86L80 58H20Z" fill="#0b1838"/><path d="M50 26L55 33L63 34L57 40L59 48L50 44L41 48L43 40L37 34L45 33Z" fill="#f3c04a" stroke="#7a4d08" stroke-width="1.5"/><path d="M30 60C30 80 40 90 50 90C60 90 70 80 70 60Z" fill="#f1c9a0" stroke="#5a3a1c" stroke-width="2"/><path d="M40 70h4M56 70h4" stroke="#2a1a0c" stroke-width="3" stroke-linecap="round"/><path d="M44 80Q50 83 56 80" fill="none" stroke="#a3442e" stroke-width="2.4" stroke-linecap="round"/>',
+    killer: '<path d="M20 30C20 20 80 20 80 30L80 56C80 80 64 92 50 92C36 92 20 80 20 56Z" fill="#2b2f3a" stroke="#0c0e14" stroke-width="3"/><path d="M14 46C26 36 74 36 86 46C84 60 74 66 64 60C58 57 42 57 36 60C26 66 16 60 14 46Z" fill="#15171e" stroke="#e8b53e" stroke-width="2.5"/><ellipse cx="36" cy="50" rx="7" ry="5" fill="#f4f1e8"/><ellipse cx="64" cy="50" rx="7" ry="5" fill="#f4f1e8"/><circle cx="37" cy="50" r="2.6" fill="#15171e"/><circle cx="63" cy="50" r="2.6" fill="#15171e"/><path d="M40 76Q50 80 60 76" fill="none" stroke="#9aa3b8" stroke-width="3" stroke-linecap="round"/>',
+    doctor: '<rect x="14" y="30" width="72" height="56" rx="10" fill="#f4f1e8" stroke="#6b7a8a" stroke-width="3"/><path d="M38 30V22C38 17 42 14 46 14H54C58 14 62 17 62 22V30" fill="none" stroke="#6b7a8a" stroke-width="5"/><path d="M43 42H57V51H66V65H57V74H43V65H34V51H43Z" fill="#2fb36f"/>',
+  };
+  function roleCardSvg(role, i) {
+    const rot = [-12, 0, 12][i], x = [116, 160, 204][i], y = [48, 34, 48][i];
+    const dark = role === 'killer';
+    return '<g transform="rotate(' + rot + ' ' + (x + 30) + ' ' + (y + 84) + ')"><g class="mcard c' + i + '">' +
+      '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<rect width="60" height="84" rx="6" fill="' + (dark ? '#2f3442' : '#fffaf0') + '" stroke="#c9a04a" stroke-width="1.4"/>' +
+      '<rect x="3.5" y="3.5" width="53" height="77" rx="4" fill="none" stroke="#c9a04a" stroke-opacity=".6"/>' +
+      '<g transform="translate(6 18) scale(.48)">' + ROLE_ART[role] + '</g></g></g></g>';
+  }
+
   function artSvg(g) {
+    if (g.art === 'roles') {
+      return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+        '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
+        '<circle cx="190" cy="150" r="92" fill="none" stroke="rgba(246,216,133,.18)" stroke-width="1"/>' +
+        '<g class="fan" filter="drop-shadow(0 6px 8px rgba(0,0,0,.35))">' + ['police', 'killer', 'doctor'].map(roleCardSvg).join('') + '</g></svg>';
+    }
     if (g.art === 'shagai') {
       return '<svg viewBox="0 0 380 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
         '<circle cx="190" cy="150" r="118" fill="none" stroke="rgba(246,216,133,.28)" stroke-width="1.5"/>' +
